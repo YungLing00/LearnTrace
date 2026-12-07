@@ -1,0 +1,9 @@
+**
+!learntrace/
+!learntrace/**
+!web/
+!web/**
+**/__pycache__/
+**/*.pyc
+**/*.db*
+**/.env*

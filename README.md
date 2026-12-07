@@ -59,3 +59,23 @@ A、B 都已模擬學生學習與小考，停在「驗證小考進行中」。�
 - 常見困惑摘要與 AI 建議改由外部 AI 產生時，只送去識別化文字與概念統計，並記錄模型與提示詞版本。
 
 目前也不做：即時聊天 AI、語音、成就系統、個人學習報表、排行榜。
+
+## 線上展示後端（假資料、需密碼）
+
+GitHub 儲存程式與部署設定；GitHub Pages 無法執行 Python 伺服器。此版本提供 Docker 與 Render 免費 Web Service 設定：
+
+1. 開啟 [Deploy to Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2FYungLing00%2FLearnTrace%2Ftree%2Fdeploy-demo)。也可以在 Render 新增 **Blueprint**，選擇本 repo 的 `deploy-demo` 分支。確認是 **Free**，再部署。
+2. Render 會產生 `LT_DEMO_PASSWORD`。從服務的 **Environment** 頁面取得密碼，不要貼到 GitHub、稿件或公開訊息。
+3. 開啟 Render 產生的 **HTTPS** 網址，帳號是 `demo`，密碼是上一步的值。部署健康檢查使用 `/healthz`；畫面及應用程式 API 需要登入。
+
+本機驗收（macOS／Linux）：
+
+```bash
+python3 -m unittest discover -s tests -t .
+export LT_DEMO_PASSWORD="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
+python3 -m learntrace.hosted
+```
+
+開啟 `http://127.0.0.1:8000`，帳號為 `demo`，密碼是同一個終端機的 `LT_DEMO_PASSWORD`。有自訂轉接網址時，把公開網址的通訊協定與網域（不含路徑）存為 `LT_DEMO_ORIGIN`。
+
+此版每次啟動都用全新的暫存 SQLite 與虛構學生。重啟或重設會清除示範變更；同一服務的登入者共用示範進度。Render 免費方案閒置後會休眠。**請勿輸入真實姓名、學號或問答內容；通用示範密碼不是學生或教師身分驗證，不可用來正式收案。**

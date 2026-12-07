@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: learntrace-demo
+    runtime: docker
+    plan: free
+    autoDeployTrigger: off
+    healthCheckPath: /healthz
+    envVars:
+      - key: LT_DEMO_PASSWORD
+        generateValue: true

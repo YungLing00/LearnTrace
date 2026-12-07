@@ -166,8 +166,8 @@ def make_handler(app):
         def _static(self, path):
             if path in ('', '/'):
                 path = '/index.html'
-            full = os.path.normpath(os.path.join(WEB_DIR, path.lstrip('/')))
-            if not full.startswith(WEB_DIR) or not os.path.isfile(full):
+            full = os.path.realpath(os.path.join(WEB_DIR, path.lstrip('/')))
+            if os.path.commonpath((os.path.realpath(WEB_DIR), full)) != os.path.realpath(WEB_DIR) or not os.path.isfile(full):
                 return self._send(404, {'error': '找不到'})
             ctype = mimetypes.guess_type(full)[0] or 'application/octet-stream'
             if ctype.startswith('text/') or ctype in ('application/javascript',):
