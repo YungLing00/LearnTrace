@@ -62,11 +62,12 @@ A、B 都已模擬學生學習與小考，停在「驗證小考進行中」。�
 
 ## 線上展示後端（假資料、需密碼）
 
-GitHub 儲存程式與部署設定；GitHub Pages 無法執行 Python 伺服器。此版本提供 Docker 與 Render 免費 Web Service 設定：
+GitHub 儲存程式與部署設定；此版本以 Docker 部署到 Railway，不需要 GitHub Pages。
 
-1. 開啟 [Deploy to Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2FYungLing00%2FLearnTrace%2Ftree%2Fdeploy-demo)。也可以在 Render 新增 **Blueprint**，選擇本 repo 的 `deploy-demo` 分支。確認是 **Free**，再部署。
-2. Render 會產生 `LT_DEMO_PASSWORD`。從服務的 **Environment** 頁面取得密碼，不要貼到 GitHub、稿件或公開訊息。
-3. 開啟 Render 產生的 **HTTPS** 網址，帳號是 `demo`，密碼是上一步的值。部署健康檢查使用 `/healthz`；畫面及應用程式 API 需要登入。
+1. 在 Railway 建立新專案，選擇 **GitHub Repository**，連結本 repo，將來源分支設為 `deploy-demo`。Railway 會以專案的 `Dockerfile` 建置。
+2. 在服務的 **Variables** 新增 `LT_DEMO_PASSWORD`，放入至少 24 字元的隨機密碼（下方指令可產生）。請勿將密碼貼到 GitHub 或公開訊息。
+3. 在服務設定中把健康檢查設為 `/healthz`；在 **Networking → Public Networking** 產生 HTTPS 網域，連接容器的 8000 埠（若另設 `PORT`，請選同一埠）。
+4. 開啟網址，帳號是 `demo`，密碼是上一步的變數。Railway 產生的網址會自動作為允許送出資料的來源；自訂網址可用 `LT_DEMO_ORIGIN` 指定。
 
 本機驗收（macOS／Linux）：
 
@@ -78,4 +79,4 @@ python3 -m learntrace.hosted
 
 開啟 `http://127.0.0.1:8000`，帳號為 `demo`，密碼是同一個終端機的 `LT_DEMO_PASSWORD`。有自訂轉接網址時，把公開網址的通訊協定與網域（不含路徑）存為 `LT_DEMO_ORIGIN`。
 
-此版每次啟動都用全新的暫存 SQLite 與虛構學生。重啟或重設會清除示範變更；同一服務的登入者共用示範進度。Render 免費方案閒置後會休眠。**請勿輸入真實姓名、學號或問答內容；通用示範密碼不是學生或教師身分驗證，不可用來正式收案。**
+此版每次啟動都用全新的暫存 SQLite 與虛構學生。重啟或重設會清除示範變更；同一服務的登入者共用示範進度。**請勿輸入真實姓名、學號或問答內容；通用示範密碼不是學生或教師身分驗證，不可用來正式收案。**

@@ -66,7 +66,10 @@ def hosted_server(password, host='127.0.0.1', port=0, origin=''):
 def main():
     host = os.environ.get('LT_HOST', '127.0.0.1')
     port = int(os.environ.get('PORT', '8000'))
-    origin = os.environ.get('LT_DEMO_ORIGIN') or os.environ.get('RENDER_EXTERNAL_URL') or f'http://127.0.0.1:{port}'
+    railway_domain = os.environ.get('RAILWAY_PUBLIC_DOMAIN')
+    origin = os.environ.get('LT_DEMO_ORIGIN') or (
+        f'https://{railway_domain}' if railway_domain else f'http://127.0.0.1:{port}'
+    )
     try:
         server = hosted_server(os.environ.get('LT_DEMO_PASSWORD', ''), host, port, origin)
     except ValueError as exc:
